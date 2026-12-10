@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Analysis Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #0a66c2;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 25px;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0a66c2;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #0a66c2;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>LinkedIn Profile Analysis</h1>
+
+    <h2>Profile Name</h2>
+    <p>{{ profile.name }}</p>
+
+    <h2>Overall Profile Score</h2>
+    <p class="score">{{ result.overall_score }}/100</p>
+
+    <h2>Profile Completeness</h2>
+    <p>{{ result.completeness }}%</p>
+
+    <h2>Profile Sections</h2>
+    <ul>
+        {% for section, status in result.checks.items() %}
+            <li>{{ section }} : {{ status }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Extracted Keywords</h2>
+    <ul>
+        {% for keyword in result.keywords %}
+            <li>{{ keyword }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Missing Skills</h2>
+    <ul>
+        {% for skill in result.missing_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Suggested Headlines</h2>
+    <ul>
+        {% for headline in result.headlines %}
+            <li>{{ headline }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Recommendations</h2>
+    <ul>
+        {% for recommendation in result.recommendations %}
+            <li>{{ recommendation }}</li>
+        {% endfor %}
+    </ul>
+
+    <center>
+        <a href="/">Analyze Another Profile</a>
+    </center>
+
+</div>
+</body>
+</html>
